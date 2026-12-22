@@ -276,7 +276,7 @@ def Entry(*args, **kwargs):
     if 'fg' not in kwargs and 'foreground' not in kwargs:
         kwargs['fg'] = FOREGROUNDCOLOR # font color
     if 'insertbackground' not in kwargs:
-        kwargs['insertbackground'] = FOREGROUNDCOLOR # set caret color to font color
+        kwargs['insertbackground'] = HIGHLIGHTCOLOR # set caret color to highlight color
     if 'highlightbackground' not in kwargs:
         kwargs['highlightbackground'] = HIGHLIGHTBACKCOLOR
     if 'highlightcolor' not in kwargs:
@@ -308,7 +308,7 @@ def Text(*args, **kwargs):
     if 'fg' not in kwargs and 'foreground' not in kwargs:
         kwargs['fg'] = FOREGROUNDCOLOR # font color
     if 'insertbackground' not in kwargs:
-        kwargs['insertbackground'] = FOREGROUNDCOLOR # set caret color to font color
+        kwargs['insertbackground'] = HIGHLIGHTCOLOR # set caret color to highlight color
     if 'highlightbackground' not in kwargs:
         kwargs['highlightbackground'] = HIGHLIGHTBACKCOLOR
     if 'highlightcolor' not in kwargs:

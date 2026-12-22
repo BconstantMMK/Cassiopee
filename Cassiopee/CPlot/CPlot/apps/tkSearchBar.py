@@ -235,7 +235,7 @@ class AutocompleteEntry(TK.Entry):
                         bd=0,
                         bg=TTK.BACKGROUNDCOLOR,
                         fg=TTK.FOREGROUNDCOLOR,
-                        insertbackground=TTK.FOREGROUNDCOLOR, # set caret color to font color
+                        insertbackground=TTK.HIGHLIGHTCOLOR, # set caret color to font color
                         highlightbackground=TTK.HIGHLIGHTBACKCOLOR,
                         highlightcolor=TTK.HIGHLIGHTCOLOR,
                         highlightthickness=TTK.HIGHLIGHTTHICKNESS,
