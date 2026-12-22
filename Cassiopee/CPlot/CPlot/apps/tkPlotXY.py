@@ -8731,7 +8731,7 @@ class input_dialogSelectZoneWindow(TK.Toplevel):
         label.grid_rowconfigure(0,weight=1)
         # # # First line -> Second column
         self.entry_filterSV = TK.StringVar()
-        self.entry_filter = TK.Entry(label,textvariable=self.entry_filterSV)
+        self.entry_filter = TTK.Entry(label,textvariable=self.entry_filterSV)
         self.entry_filter.val = ''
         self.entry_filter.insert(TK.END, self.entry_filter.val)
 #        self.entry_filterSV.trace('w',lambda nm, idx, mode,var=self.marker_sampling_startSV: self.cmd_editStep(var,self.marker_sampling_start))
@@ -8965,7 +8965,7 @@ class inputPattern_dialogWindow(TK.Toplevel):
         lblframe.grid_columnconfigure(0,weight=1)
         lblframe.grid_rowconfigure(0,weight=1)
         #
-        self.entry = TK.Entry(lblframe)
+        self.entry = TTK.Entry(lblframe)
         if B.val is not None: self.entry.insert(TK.END, B.val)
         self.entry.grid(row=0,column=0,columnspan=1,sticky="NSEW")
         #
@@ -9053,7 +9053,7 @@ class inputPosition_dialogWindow(TK.Toplevel):
         xlblframe.grid_columnconfigure(0,weight=1)
         xlblframe.grid_rowconfigure(0,weight=1)
         x_input = TK.StringVar()
-        self.entry_x = TK.Entry(xlblframe,textvariable=x_input)
+        self.entry_x = TTK.Entry(xlblframe,textvariable=x_input)
         self.entry_x.grid(row=0,column=0,sticky='NSEW')
         self.entry_x.var = x_input
         ylblframe = TTK.LabelFrame(valueFrame,text='Y coord.')
@@ -9061,7 +9061,7 @@ class inputPosition_dialogWindow(TK.Toplevel):
         ylblframe.grid_columnconfigure(0,weight=1)
         ylblframe.grid_rowconfigure(0,weight=1)
         y_input = TK.StringVar()
-        self.entry_y = TK.Entry(ylblframe,textvariable=y_input)
+        self.entry_y = TTK.Entry(ylblframe,textvariable=y_input)
         self.entry_y.grid(row=0,column=0,sticky='NSEW')
         self.entry_y.var = y_input
         #
@@ -9228,7 +9228,7 @@ class inputFloat_dialogWindow(TK.Toplevel):
         lblframe.grid_columnconfigure(0,weight=1)
         lblframe.grid_rowconfigure(0,weight=1)
         #
-        self.entry = TK.Entry(lblframe)
+        self.entry = TTK.Entry(lblframe)
         if B.val is not None:
             self.entry.insert(TK.END, B.val)
         self.entry.grid(row=0,column=0,columnspan=1,sticky="NSEW")
@@ -9285,7 +9285,7 @@ class input_dialogStringWindow(TK.Toplevel):
         lblframe.grid_columnconfigure(0,weight=1)
         lblframe.grid_rowconfigure(0,weight=1)
         #
-        self.entry = TK.Entry(lblframe)
+        self.entry = TTK.Entry(lblframe)
         self.entry.insert(TK.END, B.val)
         self.entry.grid(row=0,column=0,columnspan=1,sticky="NSEW")
         #
@@ -9341,7 +9341,7 @@ class input_dialogWindow(TK.Toplevel):
         lblframe.grid_columnconfigure(0,weight=1)
         lblframe.grid_rowconfigure(0,weight=1)
         #
-        self.entry = TK.Entry(lblframe)
+        self.entry = TTK.Entry(lblframe)
         self.entry.insert(TK.END, B.val)
         self.entry.grid(row=0,column=0,columnspan=1,sticky="NSEW")
         #
@@ -9405,7 +9405,7 @@ class list_dialogWindow(TK.Toplevel):
         filterframe.grid_rowconfigure(0,weight=1)
         #
         self.entry_filterSV = TK.StringVar()
-        self.entry_filter = TK.Entry(filterframe,textvariable=self.entry_filterSV)
+        self.entry_filter = TTK.Entry(filterframe,textvariable=self.entry_filterSV)
         self.entry_filter.val = ''
         self.entry_filter.insert(TK.END, self.entry_filter.val)
         self.entry_filterSV.trace('w',lambda nm, idx, mode,var=self.entry_filterSV: self.cmd_editFilter(var,self.entry_filter))
@@ -12635,7 +12635,7 @@ class DesktopFrameTK(TK.Frame):
         lblframe.grid_columnconfigure(0, weight=1)
         lblframe.grid_rowconfigure(0, weight=1)
         #
-        self.entryAddName = TK.Entry(lblframe)
+        self.entryAddName = TTK.Entry(lblframe)
         self.entryAddName.insert(TK.END,"Graph #%s"%len(self.graphWdwL))
         self.entryAddName.bind("<Button-1>", self.eraseEntry)
         self.entryAddName.bind("<FocusOut>", self.checkEntry)
@@ -12647,7 +12647,7 @@ class DesktopFrameTK(TK.Frame):
         lblframe.grid_columnconfigure(0, weight=1)
         lblframe.grid_rowconfigure(0, weight=1)
         #
-        self.entryAddGraph = TK.Entry(lblframe)
+        self.entryAddGraph = TTK.Entry(lblframe)
         self.entryAddGraph.insert(TK.END, "1:1") #TODO: understand why the END
         self.entryAddGraph.bind("<Button-1>", self.eraseEntry)
         self.entryAddGraph.bind("<FocusOut>", self.checkEntry)
@@ -12659,7 +12659,7 @@ class DesktopFrameTK(TK.Frame):
         lblframe.grid_columnconfigure(0, weight=1)
         lblframe.grid_rowconfigure(0, weight=1)
         #
-        self.entrySize = TK.Entry(lblframe)
+        self.entrySize = TTK.Entry(lblframe)
         self.entrySize.insert(TK.END, "default") #TODO: understand why the END
         self.entrySize.bind("<Button-1>", self.eraseEntry)
         self.entrySize.bind("<FocusOut>", self.checkEntry)
@@ -12671,7 +12671,7 @@ class DesktopFrameTK(TK.Frame):
         lblframe.grid_columnconfigure(0, weight=1)
         lblframe.grid_rowconfigure(0, weight=1)
         #
-        self.entryResolution = TK.Entry(lblframe)
+        self.entryResolution = TTK.Entry(lblframe)
         self.entryResolution.insert(TK.END, "default") #TODO: understand why the END
         self.entryResolution.bind("<Button-1>", self.eraseEntry)
         self.entryResolution.bind("<FocusOut>", self.checkEntry)

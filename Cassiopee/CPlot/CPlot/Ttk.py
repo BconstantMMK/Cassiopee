@@ -146,10 +146,6 @@ def createStyles(GENERALFONT, FRAMEFONT):
     style.configure("RED.TButton", foreground='red')
     # Green bg button
     style.configure("GREEN.TButton", foreground='#117864')
-    # Entry style
-    style.configure("CUSTOM.TEntry", fieldbackground=BACKGROUNDCOLOR, foreground=FOREGROUNDCOLOR)
-    # Text style
-    style.configure("CUSTOM.TText", fieldbackground=BACKGROUNDCOLOR, foreground=FOREGROUNDCOLOR)
 
 #===========================================================
 # Set global style and create specific styles
@@ -261,11 +257,14 @@ def Checkbutton(*args, **kwargs):
     else: return ttk.Checkbutton(*args, **kwargs)
 
 def Entry(*args, **kwargs):
-    if ttk is None: return TK.Entry(*args, **kwargs)
-    else:
-        e = ttk.Entry(*args, **kwargs)
-        e.configure(style='CUSTOM.TEntry')
-        return e
+    # Classic Tk entry
+    if 'bg' not in kwargs and 'background' not in kwargs:
+        kwargs['bg'] = BACKGROUNDCOLOR
+    if 'fg' not in kwargs and 'foreground' not in kwargs:
+        kwargs['fg'] = FOREGROUNDCOLOR # font color
+    if 'insertbackground' not in kwargs:
+        kwargs['insertbackground'] = FOREGROUNDCOLOR # set caret color to font color
+    return TK.Entry(*args, **kwargs)
 
 # Pas de menu specifique en ttk
 def Menu(*args, **kwargs):
@@ -279,10 +278,15 @@ def Menubutton(*args, **kwargs):
     if ttk is None: return TK.Menubutton(*args, **kwargs)
     else: return ttk.Menubutton(*args, **kwargs)
 
-# Pas de texte specifique en ttk
 def Text(*args, **kwargs):
     # no ttk version of Text
-    return TK.Text(*args, **kwargs, bg=BACKGROUNDCOLOR, fg=FOREGROUNDCOLOR)
+    if 'bg' not in kwargs and 'background' not in kwargs:
+        kwargs['bg'] = BACKGROUNDCOLOR
+    if 'fg' not in kwargs and 'foreground' not in kwargs:
+        kwargs['fg'] = FOREGROUNDCOLOR # font color
+    if 'insertbackground' not in kwargs:
+        kwargs['insertbackground'] = FOREGROUNDCOLOR # set caret color to font color
+    return TK.Text(*args, **kwargs)
 
 def Radiobutton(*args, **kwargs):
     if ttk is None: TK.Radiobutton(*args, **kwargs)
