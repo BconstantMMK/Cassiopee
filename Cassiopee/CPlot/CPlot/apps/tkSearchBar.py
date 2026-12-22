@@ -230,7 +230,8 @@ lista = applet.keys()
 class AutocompleteEntry(TK.Entry):
     def __init__(self, lista, *args, **kwargs):
         TK.Entry.__init__(self, *args, **kwargs)
-        TK.Entry.config(self, bg=TTK.BACKGROUNDCOLOR, fg=TTK.FOREGROUNDCOLOR)
+        TK.Entry.config(self, bg=TTK.BACKGROUNDCOLOR, fg=TTK.FOREGROUNDCOLOR, 
+                        insertbackground=TTK.FOREGROUNDCOLOR) # set caret color to font color
         self.lista = lista
         self.var = self["textvariable"]
         if self.var == '':
