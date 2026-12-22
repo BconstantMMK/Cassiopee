@@ -1641,10 +1641,12 @@ def minimal(title, show=True, mode=0):
     TXT.tag_config("Warning", foreground="green")
     TXT.mark_set('START', TK.INSERT)
     TXT.mark_gravity('START', TK.LEFT)
-    TXT.grid(sticky=TK.EW)
+    TXT.grid(sticky=TK.NSEW)
     import CPlot.apps.tkSearchBar as tkSearchBar
     E = tkSearchBar.createSearchBar2(F)
-    E.grid(row=1, sticky=TK.NSEW)
+    E.grid(row=2, sticky=TK.NSEW)
+    F.grid_rowconfigure(0, uniform='bars') # message and search bars: same height
+    F.grid_rowconfigure(2, uniform='bars')
     F.grid(sticky=TK.NSEW, columnspan=2)
 
     try:
