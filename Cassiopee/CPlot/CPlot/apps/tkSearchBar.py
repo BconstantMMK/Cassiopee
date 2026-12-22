@@ -231,16 +231,16 @@ class AutocompleteEntry(TK.Entry):
     def __init__(self, lista, *args, **kwargs):
         if 'font' not in kwargs: kwargs['font'] = CTK.TEXTFONT # same font as the message bar
         TK.Entry.__init__(self, *args, **kwargs)
-        TK.Entry.config(self, 
-            bd=0,
-            bg=TTK.BACKGROUNDCOLOR, 
-            fg=TTK.FOREGROUNDCOLOR,
-            insertbackground=TTK.FOREGROUNDCOLOR, # set caret color to font color
-            highlightbackground=TTK.HIGHLIGHTBACKCOLOR,
-            highlightcolor=TTK.HIGHLIGHTCOLOR,
-            highlightthickness=TTK.HIGHLIGHTTHICKNESS,
-            relief=TTK.HIGHLIGHTRELIEF
-            )
+        TK.Entry.config(self,
+                        bd=0,
+                        bg=TTK.BACKGROUNDCOLOR,
+                        fg=TTK.FOREGROUNDCOLOR,
+                        insertbackground=TTK.FOREGROUNDCOLOR, # set caret color to font color
+                        highlightbackground=TTK.HIGHLIGHTBACKCOLOR,
+                        highlightcolor=TTK.HIGHLIGHTCOLOR,
+                        highlightthickness=TTK.HIGHLIGHTTHICKNESS,
+                        relief=TTK.HIGHLIGHTRELIEF
+                        )
         self.lista = lista
         self.var = self["textvariable"]
         if self.var == '':
