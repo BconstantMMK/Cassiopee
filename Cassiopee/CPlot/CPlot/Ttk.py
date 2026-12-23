@@ -9,7 +9,7 @@ BACKGROUNDCOLOR = '#FFFFFF'
 FOREGROUNDCOLOR = '#000000'
 
 # Highlight info
-HIGHLIGHTCOLOR = '#0091FF'
+HIGHLIGHTCOLOR = '#FFFFFF'
 HIGHLIGHTBACKCOLOR = '#000000'
 HIGHLIGHTTHICKNESS = 1.5
 HIGHLIGHTRELIEF = TK.FLAT
@@ -114,6 +114,10 @@ def createStyles(GENERALFONT, FRAMEFONT):
     ret = style.lookup('TEntry', 'bordercolor', ["!focus"])
     if ret != "": HIGHLIGHTBACKCOLOR = str(ret)
     else: HIGHLIGHTBACKCOLOR = FOREGROUNDCOLOR
+
+    # Update highlight color if necessary
+    if HIGHLIGHTCOLOR == HIGHLIGHTBACKCOLOR:
+        HIGHLIGHTCOLOR = FOREGROUNDCOLOR
 
     # Deduce icon style (light or dark)
     if BACKGROUNDCOLOR == 'black': BACKGROUNDCOLOR = "#000000"
