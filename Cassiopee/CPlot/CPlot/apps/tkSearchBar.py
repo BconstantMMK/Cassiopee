@@ -230,17 +230,8 @@ lista = applet.keys()
 class AutocompleteEntry(TK.Entry):
     def __init__(self, lista, *args, **kwargs):
         if 'font' not in kwargs: kwargs['font'] = CTK.TEXTFONT # same font as the message bar
+        TTK._setThemeDefaults(kwargs)
         TK.Entry.__init__(self, *args, **kwargs)
-        TK.Entry.config(self,
-                        bd=0,
-                        bg=TTK.BACKGROUNDCOLOR,
-                        fg=TTK.FOREGROUNDCOLOR,
-                        insertbackground=TTK.INSERTBACKGROUND,
-                        highlightbackground=TTK.HIGHLIGHTBACKGROUND,
-                        highlightcolor=TTK.HIGHLIGHTCOLOR,
-                        highlightthickness=TTK.HIGHLIGHTTHICKNESS,
-                        relief=TK.FLAT
-                        )
         self.lista = lista
         self.var = self["textvariable"]
         if self.var == '':

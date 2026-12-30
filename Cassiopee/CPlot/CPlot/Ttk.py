@@ -105,7 +105,7 @@ def getColorHex(win, color):
     r, g, b = (max(0, min(255, round(v / 257))) for v in (r, g, b)) # 8-bit values
     return '#%02X%02X%02X'%(r, g, b)
 
-def getICONMODE(bg, fg):
+def getIconMode(bg, fg):
     if bg[0] != "#" or fg[0] != "#": return 0 # default
 
     r, g, b = int(bg[1:3],16), int(bg[3:5],16), int(bg[5:7],16)
@@ -149,7 +149,7 @@ def createStyles(GENERALFONT, FRAMEFONT):
     HIGHLIGHTBACKGROUND = getColorHex(win, HIGHLIGHTBACKGROUND)
 
     # Deduce icon style (light or dark)
-    ICONMODE = getICONMODE(BACKGROUNDCOLOR, FOREGROUNDCOLOR)
+    ICONMODE = getIconMode(BACKGROUNDCOLOR, FOREGROUNDCOLOR)
 
     # Set all fonts
     style.configure('.', font=GENERALFONT)
@@ -177,6 +177,24 @@ def createStyles(GENERALFONT, FRAMEFONT):
 #===========================================================
 # Set global style and create specific styles
 #===========================================================
+def _setThemeDefaults(kwargs):
+    if 'bd' not in kwargs and 'borderwidth' not in kwargs:
+        kwargs['bd'] = 0.
+    if 'bg' not in kwargs and 'background' not in kwargs:
+        kwargs['bg'] = BACKGROUNDCOLOR
+    if 'fg' not in kwargs and 'foreground' not in kwargs:
+        kwargs['fg'] = FOREGROUNDCOLOR
+    if 'insertbackground' not in kwargs:
+        kwargs['insertbackground'] = INSERTBACKGROUND
+    if 'highlightbackground' not in kwargs:
+        kwargs['highlightbackground'] = HIGHLIGHTBACKGROUND
+    if 'highlightcolor' not in kwargs:
+        kwargs['highlightcolor'] = HIGHLIGHTCOLOR
+    if 'highlightthickness' not in kwargs:
+        kwargs['highlightthickness'] = HIGHLIGHTTHICKNESS
+    if 'relief' not in kwargs:
+        kwargs['relief'] = TK.FLAT
+
 def setStyle(GENERALFONT, FRAMEFONT):
     if ttk is None: return
     # for windows : xpnative, vista, winnative
@@ -284,23 +302,8 @@ def Checkbutton(*args, **kwargs):
     else: return ttk.Checkbutton(*args, **kwargs)
 
 def Entry(*args, **kwargs):
-    # Classic Tk entry
-    if 'bd' not in kwargs and 'borderwidth' not in kwargs:
-        kwargs['bd'] = 0.
-    if 'bg' not in kwargs and 'background' not in kwargs:
-        kwargs['bg'] = BACKGROUNDCOLOR
-    if 'fg' not in kwargs and 'foreground' not in kwargs:
-        kwargs['fg'] = FOREGROUNDCOLOR
-    if 'insertbackground' not in kwargs:
-        kwargs['insertbackground'] = INSERTBACKGROUND
-    if 'highlightbackground' not in kwargs:
-        kwargs['highlightbackground'] = HIGHLIGHTBACKGROUND
-    if 'highlightcolor' not in kwargs:
-        kwargs['highlightcolor'] = HIGHLIGHTCOLOR
-    if 'highlightthickness' not in kwargs:
-        kwargs['highlightthickness'] = HIGHLIGHTTHICKNESS
-    if 'relief' not in kwargs:
-        kwargs['relief'] = TK.FLAT
+    # classic Tk entry
+    _setThemeDefaults(kwargs)
     return TK.Entry(*args, **kwargs)
 
 # Pas de menu specifique en ttk
@@ -317,22 +320,7 @@ def Menubutton(*args, **kwargs):
 
 def Text(*args, **kwargs):
     # no ttk version of Text
-    if 'bd' not in kwargs and 'borderwidth' not in kwargs:
-        kwargs['bd'] = 0.
-    if 'bg' not in kwargs and 'background' not in kwargs:
-        kwargs['bg'] = BACKGROUNDCOLOR
-    if 'fg' not in kwargs and 'foreground' not in kwargs:
-        kwargs['fg'] = FOREGROUNDCOLOR
-    if 'insertbackground' not in kwargs:
-        kwargs['insertbackground'] = INSERTBACKGROUND
-    if 'highlightbackground' not in kwargs:
-        kwargs['highlightbackground'] = HIGHLIGHTBACKGROUND
-    if 'highlightcolor' not in kwargs:
-        kwargs['highlightcolor'] = HIGHLIGHTCOLOR
-    if 'highlightthickness' not in kwargs:
-        kwargs['highlightthickness'] = HIGHLIGHTTHICKNESS
-    if 'relief' not in kwargs:
-        kwargs['relief'] = TK.FLAT
+    _setThemeDefaults(kwargs)
     return TK.Text(*args, **kwargs)
 
 def Radiobutton(*args, **kwargs):
