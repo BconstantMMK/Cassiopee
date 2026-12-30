@@ -238,7 +238,7 @@ class AutocompleteEntry(TK.Entry):
                         insertbackground=TTK.INSERTBACKGROUND,
                         highlightbackground=TTK.HIGHLIGHTBACKGROUND,
                         highlightcolor=TTK.HIGHLIGHTCOLOR,
-                        highlightthickness=1.5,
+                        highlightthickness=TTK.HIGHLIGHTTHICKNESS,
                         relief=TK.FLAT
                         )
         self.lista = lista

@@ -10,6 +10,7 @@ FOREGROUNDCOLOR = '#000000' # font color
 INSERTBACKGROUND = '#000000' # caret color
 HIGHLIGHTCOLOR = '#FFFFFF' # entry and text box ring color (focus)
 HIGHLIGHTBACKGROUND = '#000000' # entry and text box ring color (unfocus)
+HIGHLIGHTTHICKNESS = 1.5
 
 # Icon light (0) or dark (1) - deduced from theme colors
 ICONMODE = 0
@@ -98,29 +99,25 @@ def setTheme(myTheme, masterWin, GENERALFONT, FRAMEFONT):
 # Create specific styles
 #=============================================================
 def getColorHex(win, color):
-    try: r, g, b = win.winfo_rgb(color)
+    try: r, g, b = win.winfo_rgb(color) # 16-bit values
     except (TK.TclError, ValueError): return str(color)
 
-    r, g, b = (max(0, min(255, round(v / 257))) for v in (r, g, b))
+    r, g, b = (max(0, min(255, round(v / 257))) for v in (r, g, b)) # 8-bit values
     return '#%02X%02X%02X'%(r, g, b)
 
-def getICONMODE(BACKGROUNDCOLOR, FOREGROUNDCOLOR):
-    R = int(BACKGROUNDCOLOR[1:3], 16)
-    G = int(BACKGROUNDCOLOR[3:5], 16)
-    B = int(BACKGROUNDCOLOR[5:7], 16)
-    intensityBackground = 0.299*R + 0.587*G + 0.114*B
+def getICONMODE(bg, fg):
+    if bg[0] != "#" or fg[0] != "#": return 0 # default
 
-    R = int(FOREGROUNDCOLOR[1:3], 16)
-    G = int(FOREGROUNDCOLOR[3:5], 16)
-    B = int(FOREGROUNDCOLOR[5:7], 16)
-    intensityForeground = 0.299*R + 0.587*G + 0.114*B
+    r, g, b = int(bg[1:3],16), int(bg[3:5],16), int(bg[5:7],16)
+    intensityBackground = 0.299*r + 0.587*g + 0.114*b
+
+    r, g, b = int(fg[1:3],16), int(fg[3:5],16), int(fg[5:7],16)
+    intensityForeground = 0.299*r + 0.587*g + 0.114*b
 
     if intensityBackground > intensityForeground:
-        ICONMODE = 0
+        return 0
     else:
-        ICONMODE = 1
-
-    return ICONMODE
+        return 1
 
 def createStyles(GENERALFONT, FRAMEFONT):
     if ttk is None: return
@@ -295,13 +292,13 @@ def Entry(*args, **kwargs):
     if 'fg' not in kwargs and 'foreground' not in kwargs:
         kwargs['fg'] = FOREGROUNDCOLOR
     if 'insertbackground' not in kwargs:
-        kwargs['insertbackground'] = HIGHLIGHTCOLOR
+        kwargs['insertbackground'] = INSERTBACKGROUND
     if 'highlightbackground' not in kwargs:
         kwargs['highlightbackground'] = HIGHLIGHTBACKGROUND
     if 'highlightcolor' not in kwargs:
         kwargs['highlightcolor'] = HIGHLIGHTCOLOR
     if 'highlightthickness' not in kwargs:
-        kwargs['highlightthickness'] = 1.5
+        kwargs['highlightthickness'] = HIGHLIGHTTHICKNESS
     if 'relief' not in kwargs:
         kwargs['relief'] = TK.FLAT
     return TK.Entry(*args, **kwargs)
@@ -333,13 +330,13 @@ def Text(*args, **kwargs):
     if 'highlightcolor' not in kwargs:
         kwargs['highlightcolor'] = HIGHLIGHTCOLOR
     if 'highlightthickness' not in kwargs:
-        kwargs['highlightthickness'] = 1.5
+        kwargs['highlightthickness'] = HIGHLIGHTTHICKNESS
     if 'relief' not in kwargs:
         kwargs['relief'] = TK.FLAT
     return TK.Text(*args, **kwargs)
 
 def Radiobutton(*args, **kwargs):
-    if ttk is None: TK.Radiobutton(*args, **kwargs)
+    if ttk is None: return TK.Radiobutton(*args, **kwargs)
     else:
         if 'offrelief' in kwargs: kwargs.pop('offrelief')
         if 'selectcolor' in kwargs: kwargs.pop('selectcolor')
