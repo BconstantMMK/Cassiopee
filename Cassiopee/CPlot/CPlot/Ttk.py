@@ -7,9 +7,9 @@ except: pass
 # Theme colors
 BACKGROUNDCOLOR = '#FFFFFF' # background color
 FOREGROUNDCOLOR = '#000000' # font color
-INSERTBACKGROUND = '#000000' # caret color
-HIGHLIGHTCOLOR = '#FFFFFF' # entry and text box ring color (focus)
-HIGHLIGHTBACKGROUND = '#000000' # entry and text box ring color (unfocus)
+
+HIGHLIGHTCOLOR = '#007AFF' # entry and text box ring color (focus)
+HIGHLIGHTBACKGROUND = '#808080' # entry and text box ring color (unfocus)
 HIGHLIGHTTHICKNESS = 1.5
 
 # Icon light (0) or dark (1) - deduced from theme colors
@@ -121,7 +121,7 @@ def getIconMode(bg, fg):
 
 def createStyles(GENERALFONT, FRAMEFONT):
     if ttk is None: return
-    global BACKGROUNDCOLOR, FOREGROUNDCOLOR, INSERTBACKGROUND, HIGHLIGHTCOLOR, HIGHLIGHTBACKGROUND, ICONMODE
+    global BACKGROUNDCOLOR, FOREGROUNDCOLOR, HIGHLIGHTCOLOR, HIGHLIGHTBACKGROUND, ICONMODE
 
     style = ttk.Style()
 
@@ -130,23 +130,21 @@ def createStyles(GENERALFONT, FRAMEFONT):
     if ret != "": BACKGROUNDCOLOR = str(ret)
     ret = style.lookup('TFrame', 'foreground')
     if ret != "": FOREGROUNDCOLOR = str(ret)
+    ret = style.lookup('TButton', 'bordercolor', ["!focus"])
+    if ret != "": HIGHLIGHTBACKGROUND = str(ret)
     ret = style.lookup('TEntry', 'bordercolor', ["focus"])
     if ret != "": HIGHLIGHTCOLOR = str(ret)
-    else: HIGHLIGHTCOLOR = FOREGROUNDCOLOR
-    ret = style.lookup('TEntry', 'bordercolor', ["!focus"])
-    if ret != "": HIGHLIGHTBACKGROUND = str(ret)
-    else: HIGHLIGHTBACKGROUND = BACKGROUNDCOLOR
-
-    # Set caret color to highlight color
-    INSERTBACKGROUND = HIGHLIGHTCOLOR
 
     # Translate color to hex
     win = style.master
     BACKGROUNDCOLOR = getColorHex(win, BACKGROUNDCOLOR)
     FOREGROUNDCOLOR = getColorHex(win, FOREGROUNDCOLOR)
-    INSERTBACKGROUND = getColorHex(win, INSERTBACKGROUND)
     HIGHLIGHTCOLOR = getColorHex(win, HIGHLIGHTCOLOR)
     HIGHLIGHTBACKGROUND = getColorHex(win, HIGHLIGHTBACKGROUND)
+
+    # Reset highlight color to default value if necessary
+    if HIGHLIGHTCOLOR in (BACKGROUNDCOLOR, FOREGROUNDCOLOR, HIGHLIGHTBACKGROUND):
+        HIGHLIGHTCOLOR = '#007AFF'
 
     # Deduce icon style (light or dark)
     ICONMODE = getIconMode(BACKGROUNDCOLOR, FOREGROUNDCOLOR)
@@ -185,7 +183,7 @@ def _setThemeDefaults(kwargs):
     if 'fg' not in kwargs and 'foreground' not in kwargs:
         kwargs['fg'] = FOREGROUNDCOLOR
     if 'insertbackground' not in kwargs:
-        kwargs['insertbackground'] = INSERTBACKGROUND
+        kwargs['insertbackground'] = HIGHLIGHTCOLOR
     if 'highlightbackground' not in kwargs:
         kwargs['highlightbackground'] = HIGHLIGHTBACKGROUND
     if 'highlightcolor' not in kwargs:
