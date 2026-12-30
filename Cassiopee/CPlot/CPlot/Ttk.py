@@ -10,7 +10,7 @@ FOREGROUNDCOLOR = '#000000' # font color
 
 HIGHLIGHTCOLOR = '#007AFF' # entry and text box ring color (focus)
 HIGHLIGHTBACKGROUND = '#808080' # entry and text box ring color (unfocus)
-HIGHLIGHTTHICKNESS = 1.5
+HIGHLIGHTTHICKNESS = 1.
 
 # Icon light (0) or dark (1) - deduced from theme colors
 ICONMODE = 0
@@ -177,7 +177,7 @@ def createStyles(GENERALFONT, FRAMEFONT):
 #===========================================================
 def _setThemeDefaults(kwargs):
     if 'bd' not in kwargs and 'borderwidth' not in kwargs:
-        kwargs['bd'] = 0.
+        kwargs['bd'] = 2.
     if 'bg' not in kwargs and 'background' not in kwargs:
         kwargs['bg'] = BACKGROUNDCOLOR
     if 'fg' not in kwargs and 'foreground' not in kwargs:
