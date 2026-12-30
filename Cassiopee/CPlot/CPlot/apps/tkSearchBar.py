@@ -235,11 +235,11 @@ class AutocompleteEntry(TK.Entry):
                         bd=0,
                         bg=TTK.BACKGROUNDCOLOR,
                         fg=TTK.FOREGROUNDCOLOR,
-                        insertbackground=TTK.HIGHLIGHTCOLOR, # set caret color to font color
-                        highlightbackground=TTK.HIGHLIGHTBACKCOLOR,
+                        insertbackground=TTK.INSERTBACKGROUND,
+                        highlightbackground=TTK.HIGHLIGHTBACKGROUND,
                         highlightcolor=TTK.HIGHLIGHTCOLOR,
-                        highlightthickness=TTK.HIGHLIGHTTHICKNESS,
-                        relief=TTK.HIGHLIGHTRELIEF
+                        highlightthickness=1.5,
+                        relief=TK.FLAT
                         )
         self.lista = lista
         self.var = self["textvariable"]

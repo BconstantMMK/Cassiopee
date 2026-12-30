@@ -4,15 +4,12 @@ ttk = None
 try: import tkinter.ttk as ttk  # Comment for a pure Tk interface
 except: pass
 
-# Background color (theme)
-BACKGROUNDCOLOR = '#FFFFFF'
-FOREGROUNDCOLOR = '#000000'
-
-# Highlight info
-HIGHLIGHTCOLOR = '#FFFFFF'
-HIGHLIGHTBACKCOLOR = '#000000'
-HIGHLIGHTTHICKNESS = 1.5
-HIGHLIGHTRELIEF = TK.FLAT
+# Theme colors
+BACKGROUNDCOLOR = '#FFFFFF' # background color
+FOREGROUNDCOLOR = '#000000' # font color
+INSERTBACKGROUND = '#000000' # caret color
+HIGHLIGHTCOLOR = '#FFFFFF' # entry and text box ring color (focus)
+HIGHLIGHTBACKGROUND = '#000000' # entry and text box ring color (unfocus)
 
 # Icon light (0) or dark (1) - deduced from theme colors
 ICONMODE = 0
@@ -100,10 +97,37 @@ def setTheme(myTheme, masterWin, GENERALFONT, FRAMEFONT):
 #=============================================================
 # Create specific styles
 #=============================================================
+def getColorHex(win, color):
+    try: r, g, b = win.winfo_rgb(color)
+    except (TK.TclError, ValueError): return str(color)
+
+    r, g, b = (max(0, min(255, round(v / 257))) for v in (r, g, b))
+    return '#%02X%02X%02X'%(r, g, b)
+
+def getICONMODE(BACKGROUNDCOLOR, FOREGROUNDCOLOR):
+    R = int(BACKGROUNDCOLOR[1:3], 16)
+    G = int(BACKGROUNDCOLOR[3:5], 16)
+    B = int(BACKGROUNDCOLOR[5:7], 16)
+    intensityBackground = 0.299*R + 0.587*G + 0.114*B
+
+    R = int(FOREGROUNDCOLOR[1:3], 16)
+    G = int(FOREGROUNDCOLOR[3:5], 16)
+    B = int(FOREGROUNDCOLOR[5:7], 16)
+    intensityForeground = 0.299*R + 0.587*G + 0.114*B
+
+    if intensityBackground > intensityForeground:
+        ICONMODE = 0
+    else:
+        ICONMODE = 1
+
+    return ICONMODE
+
 def createStyles(GENERALFONT, FRAMEFONT):
     if ttk is None: return
-    global BACKGROUNDCOLOR, FOREGROUNDCOLOR, HIGHLIGHTCOLOR, HIGHLIGHTBACKCOLOR, ICONMODE
+    global BACKGROUNDCOLOR, FOREGROUNDCOLOR, INSERTBACKGROUND, HIGHLIGHTCOLOR, HIGHLIGHTBACKGROUND, ICONMODE
+
     style = ttk.Style()
+
     # Get theme colors
     ret = style.lookup('TFrame', 'background')
     if ret != "": BACKGROUNDCOLOR = str(ret)
@@ -111,36 +135,27 @@ def createStyles(GENERALFONT, FRAMEFONT):
     if ret != "": FOREGROUNDCOLOR = str(ret)
     ret = style.lookup('TEntry', 'bordercolor', ["focus"])
     if ret != "": HIGHLIGHTCOLOR = str(ret)
+    else: HIGHLIGHTCOLOR = FOREGROUNDCOLOR
     ret = style.lookup('TEntry', 'bordercolor', ["!focus"])
-    if ret != "": HIGHLIGHTBACKCOLOR = str(ret)
-    else: HIGHLIGHTBACKCOLOR = FOREGROUNDCOLOR
+    if ret != "": HIGHLIGHTBACKGROUND = str(ret)
+    else: HIGHLIGHTBACKGROUND = BACKGROUNDCOLOR
 
-    # Update highlight color if necessary
-    if HIGHLIGHTCOLOR == HIGHLIGHTBACKCOLOR:
-        HIGHLIGHTCOLOR = FOREGROUNDCOLOR
+    # Set caret color to highlight color
+    INSERTBACKGROUND = HIGHLIGHTCOLOR
+
+    # Translate color to hex
+    win = style.master
+    BACKGROUNDCOLOR = getColorHex(win, BACKGROUNDCOLOR)
+    FOREGROUNDCOLOR = getColorHex(win, FOREGROUNDCOLOR)
+    INSERTBACKGROUND = getColorHex(win, INSERTBACKGROUND)
+    HIGHLIGHTCOLOR = getColorHex(win, HIGHLIGHTCOLOR)
+    HIGHLIGHTBACKGROUND = getColorHex(win, HIGHLIGHTBACKGROUND)
 
     # Deduce icon style (light or dark)
-    if BACKGROUNDCOLOR == 'black': BACKGROUNDCOLOR = "#000000"
-    elif BACKGROUNDCOLOR == 'white': BACKGROUNDCOLOR = "#FFFFFF"
-    if FOREGROUNDCOLOR == 'black': FOREGROUNDCOLOR = "#000000"
-    elif FOREGROUNDCOLOR == 'white': FOREGROUNDCOLOR = "#FFFFFF"
-    if BACKGROUNDCOLOR[0] == "#" and FOREGROUNDCOLOR[0] == "#":
-        R = int(BACKGROUNDCOLOR[1:3], 16)
-        G = int(BACKGROUNDCOLOR[3:5], 16)
-        B = int(BACKGROUNDCOLOR[5:7], 16)
-        intensityBackground = 0.299*R + 0.587*G + 0.114*B
-        R = int(FOREGROUNDCOLOR[1:3], 16)
-        G = int(FOREGROUNDCOLOR[3:5], 16)
-        B = int(FOREGROUNDCOLOR[5:7], 16)
-        intensityForeground = 0.299*R + 0.587*G + 0.114*B
-        if intensityBackground > intensityForeground: ICONMODE = 0
-        else: ICONMODE = 1
-    else: ICONMODE = 0
+    ICONMODE = getICONMODE(BACKGROUNDCOLOR, FOREGROUNDCOLOR)
 
     # Set all fonts
     style.configure('.', font=GENERALFONT)
-    # Set all frame backgrounds
-    #style.configure('TFrame', bgColor=BACKGROUNDCOLOR)
 
     # K1 LabelFrameStyle
     style.configure("K1.TLabelframe.Label", font=FRAMEFONT)
@@ -278,17 +293,17 @@ def Entry(*args, **kwargs):
     if 'bg' not in kwargs and 'background' not in kwargs:
         kwargs['bg'] = BACKGROUNDCOLOR
     if 'fg' not in kwargs and 'foreground' not in kwargs:
-        kwargs['fg'] = FOREGROUNDCOLOR # font color
+        kwargs['fg'] = FOREGROUNDCOLOR
     if 'insertbackground' not in kwargs:
-        kwargs['insertbackground'] = HIGHLIGHTCOLOR # set caret color to highlight color
+        kwargs['insertbackground'] = HIGHLIGHTCOLOR
     if 'highlightbackground' not in kwargs:
-        kwargs['highlightbackground'] = HIGHLIGHTBACKCOLOR
+        kwargs['highlightbackground'] = HIGHLIGHTBACKGROUND
     if 'highlightcolor' not in kwargs:
         kwargs['highlightcolor'] = HIGHLIGHTCOLOR
     if 'highlightthickness' not in kwargs:
-        kwargs['highlightthickness'] = HIGHLIGHTTHICKNESS
+        kwargs['highlightthickness'] = 1.5
     if 'relief' not in kwargs:
-        kwargs['relief'] = HIGHLIGHTRELIEF
+        kwargs['relief'] = TK.FLAT
     return TK.Entry(*args, **kwargs)
 
 # Pas de menu specifique en ttk
@@ -310,17 +325,17 @@ def Text(*args, **kwargs):
     if 'bg' not in kwargs and 'background' not in kwargs:
         kwargs['bg'] = BACKGROUNDCOLOR
     if 'fg' not in kwargs and 'foreground' not in kwargs:
-        kwargs['fg'] = FOREGROUNDCOLOR # font color
+        kwargs['fg'] = FOREGROUNDCOLOR
     if 'insertbackground' not in kwargs:
-        kwargs['insertbackground'] = HIGHLIGHTCOLOR # set caret color to highlight color
+        kwargs['insertbackground'] = INSERTBACKGROUND
     if 'highlightbackground' not in kwargs:
-        kwargs['highlightbackground'] = HIGHLIGHTBACKCOLOR
+        kwargs['highlightbackground'] = HIGHLIGHTBACKGROUND
     if 'highlightcolor' not in kwargs:
         kwargs['highlightcolor'] = HIGHLIGHTCOLOR
     if 'highlightthickness' not in kwargs:
-        kwargs['highlightthickness'] = HIGHLIGHTTHICKNESS
+        kwargs['highlightthickness'] = 1.5
     if 'relief' not in kwargs:
-        kwargs['relief'] = HIGHLIGHTRELIEF
+        kwargs['relief'] = TK.FLAT
     return TK.Text(*args, **kwargs)
 
 def Radiobutton(*args, **kwargs):
