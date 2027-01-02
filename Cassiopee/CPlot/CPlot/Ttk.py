@@ -1,3 +1,4 @@
+import sys
 import tkinter as TK
 
 ttk = None
@@ -235,8 +236,34 @@ def Button(*args, **kwargs):
         if style == 1: b.configure(style="ICONIC.TButton")
         return b
 
-# TK button avec background du theme
+# classic TK button with theme background color (toolbar only)
 def Button2(*args, **kwargs):
+    # On macOS, Aqua ignores the background of classic Tk buttons
+    # Use a flat ttk.Button that lets the parent background show through
+    if ttk is not None and sys.platform == 'darwin' and 'image' in kwargs:
+        # Drop options invalid for ttk.Button
+        for opt in ('borderwidth', 'bg', 'background', 'compound'): kwargs.pop(opt, None)
+
+        # Convert requested width/height to padding (exact pixel size)
+        img = kwargs['image']
+        style = ttk.Style()
+        w, h = kwargs.pop('width', 0), kwargs.pop('height', 0)
+        name = 'Toolbar%dx%d.TButton'%(w, h)
+        if w > img.width() or h > img.height():
+            # pad the button out to the requested pixel size, icon centered
+            dw = max(0, w - img.width()); dh = max(0, h - img.height())
+            padding = (dw // 2, dh // 2, dw - dw // 2, dh - dh // 2)
+            style.configure(name, padding=(padding))
+            style.layout(name, [('Button.padding', {'sticky': 'nswe',
+                'children': [('Button.label', {'sticky': 'nswe'})]})])
+        else:
+            # no padding element
+            style.layout(name, [('Button.label', {'sticky': 'nswe'})])
+
+        B = ttk.Button(*args, **kwargs)
+        B.configure(style=name)
+        return B
+
     B = TK.Button(*args, **kwargs)
     B.config(bg=BACKGROUNDCOLOR)
     return B
