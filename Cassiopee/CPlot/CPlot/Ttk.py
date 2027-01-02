@@ -255,7 +255,7 @@ def Button2(*args, **kwargs):
             padding = (dw // 2, dh // 2, dw - dw // 2, dh - dh // 2)
             style.configure(name, padding=(padding))
             style.layout(name, [('Button.padding', {'sticky': 'nswe',
-                'children': [('Button.label', {'sticky': 'nswe'})]})])
+                                                    'children': [('Button.label', {'sticky': 'nswe'})]})])
         else:
             # no padding element
             style.layout(name, [('Button.label', {'sticky': 'nswe'})])
