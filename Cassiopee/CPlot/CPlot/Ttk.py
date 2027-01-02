@@ -244,21 +244,35 @@ def Button2(*args, **kwargs):
         # Drop options invalid for ttk.Button
         for opt in ('borderwidth', 'bg', 'background', 'compound'): kwargs.pop(opt, None)
 
-        # Convert requested width/height to padding (exact pixel size)
+        # Initialize Toolbar.TButton style
         img = kwargs['image']
         style = ttk.Style()
         w, h = kwargs.pop('width', 0), kwargs.pop('height', 0)
         name = 'Toolbar%dx%d.TButton'%(w, h)
+        layoutspec = [('Toolbar.fill', {'sticky': 'nswe', 'children': [
+                      ('Button.label', {'sticky': 'nswe'})]})]
+
+        # Convert requested width/height to padding (exact pixel size)
+        padding = ''
         if w > img.width() or h > img.height():
             # pad the button out to the requested pixel size, icon centered
             dw = max(0, w - img.width()); dh = max(0, h - img.height())
-            padding = (dw // 2, dh // 2, dw - dw // 2, dh - dh // 2)
-            style.configure(name, padding=(padding))
-            style.layout(name, [('Button.padding', {'sticky': 'nswe',
-                                                    'children': [('Button.label', {'sticky': 'nswe'})]})])
-        else:
-            # no padding element
-            style.layout(name, [('Button.label', {'sticky': 'nswe'})])
+            padding = (dw//2, dh//2, dw - dw//2, dh - dh//2)
+            layoutspec = [('Toolbar.fill', {'sticky': 'nswe', 'children': [
+                          ('Button.padding', {'sticky': 'nswe',
+                                              'children': [('Button.label', {'sticky': 'nswe'})]})]})]
+
+        # Static style options
+        style.configure(name, background=BACKGROUNDCOLOR, padding=padding)
+        style.map(name, background=[('active', HIGHLIGHTCOLOR),
+                                    ('pressed', HIGHLIGHTCOLOR)])
+
+        # Clone default fill element (aqua's native fill ignores style colors)
+        if 'Toolbar.fill' not in style.element_names():
+            style.element_create('Toolbar.fill', 'from', 'default', 'fill')
+
+        # Apply layout options
+        style.layout(name, layoutspec=layoutspec)
 
         B = ttk.Button(*args, **kwargs)
         B.configure(style=name)
